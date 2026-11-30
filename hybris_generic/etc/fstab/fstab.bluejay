@@ -1,0 +1,28 @@
+# Google Pixel 6a (bluejay) fstab — native-boot second-stage mounts.
+# Derived from fstab.ansuz (see fstab.x23 for the full rationale); deltas:
+# the gs101 UFS controller is /sys/devices/platform/14700000.ufs, so
+# ueventd's by-name links are under /dev/block/platform/14700000.ufs/.
+#
+# Read by mount_fstab_sp (init.cfg pre-init) via
+# /vendor/etc/fstab.${ohos.boot.hardware}; ohos.boot.hardware=bluejay is in
+# the boot image cmdline (kernel/bluejay/build_boot_img_chainload.sh).
+#
+# REQUIRED mounts happen in the chainload: the OHOS system, vendor, sys_prod
+# and chip_prod partitions (ohos_system_b, … in super) and the Halium system
+# plus the stock vendor_b / vendor_dlkm_b. This file covers the rest. The
+# modem partitions (efs, efs_backup, modem_userdata, modem_img) and persist
+# are mounted for the Android container by androidd (phase B4), not here.
+#
+#<src>                                                   <mnt>     <type>  <mnt_flags>     <fs_mgr_flags>
+
+# Misc partition (bootloader command messages) — optional
+/dev/block/platform/14700000.ufs/by-name/misc            /misc     none    none            wait,nofail
+
+# Userdata — OHOS-writable /data, as on the Volla phones:
+#  - mounted before pre-init's load_access_token_id (nativetoken.json lives
+#    here);
+#  - without noexec (app native libs under /data need PROT_EXEC);
+#  - `formattable`: the install erases userdata (flash-native.sh -d bluejay
+#    --wipe), and init formats it ext4 on the first boot. Ubuntu Touch left
+#    an unencrypted ext4 there, which would also mount as it is.
+/dev/block/platform/14700000.ufs/by-name/userdata        /data     ext4    nosuid,nodev    wait,nofail,formattable

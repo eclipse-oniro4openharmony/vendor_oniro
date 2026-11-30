@@ -94,6 +94,26 @@ ohos_prebuilt_etc("init_ansuz_usb_cfg") {
   part_name = "product_hybris_generic"
 }
 
+# Google Pixel 6a (bluejay) per-device configs, selected at runtime the same
+# way (ohos.boot.hardware=bluejay is in its boot image cmdline).
+ohos_prebuilt_etc("fstab_bluejay") {
+  source = "./fstab/fstab.bluejay"
+  install_images = [ vendor_base_dir ]
+  part_name = "product_hybris_generic"
+}
+
+ohos_prebuilt_etc("init_bluejay_cfg") {
+  source = "./init/init.bluejay.cfg"
+  install_images = [ vendor_base_dir ]
+  part_name = "product_hybris_generic"
+}
+
+ohos_prebuilt_etc("init_bluejay_usb_cfg") {
+  source = "./init/init.bluejay.usb.cfg"
+  install_images = [ vendor_base_dir ]
+  part_name = "product_hybris_generic"
+}
+
 # Per-device "Model name" (deviceInfo.marketName) and any other per-device
 # const params. device_model.para.import expands ${ohos.boot.hardware} at
 # param-load time and pulls in device/<hardware>.para, so one image still
@@ -107,6 +127,13 @@ ohos_prebuilt_etc("device_model_para_import") {
 
 ohos_prebuilt_etc("device_para_ansuz") {
   source = "./param/device/ansuz.para"
+  install_images = [ sys_prod_base_dir ]
+  relative_install_dir = "param/device"
+  part_name = "product_hybris_generic"
+}
+
+ohos_prebuilt_etc("device_para_bluejay") {
+  source = "./param/device/bluejay.para"
   install_images = [ sys_prod_base_dir ]
   relative_install_dir = "param/device"
   part_name = "product_hybris_generic"
@@ -141,9 +168,13 @@ group("product_etc_conf") {
     ":fstab_ansuz",
     ":init_ansuz_cfg",
     ":init_ansuz_usb_cfg",
+    ":fstab_bluejay",
+    ":init_bluejay_cfg",
+    ":init_bluejay_usb_cfg",
     ":hybris_native_para",
     ":device_model_para_import",
     ":device_para_ansuz",
+    ":device_para_bluejay",
     ":device_para_x23",
   ]
 }

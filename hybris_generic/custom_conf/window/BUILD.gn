@@ -53,6 +53,7 @@ ohos_prebuilt_etc("window_manager_config") {
 foreach(dev, [
       "x23",
       "ansuz",
+      "bluejay",
     ]) {
   ohos_prebuilt_etc("display_manager_config_$dev") {
     source = "devices/$dev/display_manager_config.xml"
@@ -67,6 +68,7 @@ foreach(dev, [
 group("window_config") {
   deps = [
     ":display_manager_config_ansuz",
+    ":display_manager_config_bluejay",
     ":display_manager_config_x23",
     ":window_manager_config",
   ]
