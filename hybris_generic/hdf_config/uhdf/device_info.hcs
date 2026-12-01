@@ -408,6 +408,8 @@
         vibrator :: host {
             hostName = "vibrator_host";
             priority = 50;
+            /* input: the force-feedback haptics node (cs40l26, Pixel 6a) */
+            gid = ["vibrator_host", "input"];
             vibrator_device :: device {
                 device0 :: deviceNode {
                     policy = 2;
