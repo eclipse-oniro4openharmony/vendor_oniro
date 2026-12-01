@@ -37,9 +37,20 @@ ohos_prebuilt_etc("camera_profiles_ansuz") {
   module_install_dir = "devices/ansuz/etc/camera"
 }
 
+# Pixel 6a: back 4032x3024, front 3280x2464, "full" as 2:1 (no 20:9 stream
+# sizes), YUV up to 1920x1080 as the hybris camera bridge offers.
+ohos_prebuilt_etc("camera_profiles_bluejay") {
+  source = "devices/bluejay/CameraProfiles.json"
+  install_enable = true
+  install_images = [ sys_prod_base_dir ]
+  part_name = "product_hybris_generic"
+  module_install_dir = "devices/bluejay/etc/camera"
+}
+
 group("camera_config") {
   deps = [
     ":camera_profiles_ansuz",
+    ":camera_profiles_bluejay",
     ":camera_profiles_x23",
   ]
 }
