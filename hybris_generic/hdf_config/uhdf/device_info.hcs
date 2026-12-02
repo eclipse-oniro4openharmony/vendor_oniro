@@ -319,6 +319,12 @@
             hostName = "camera_host";
             priority = 50;
             gid = ["camera_host", "uhdf_driver", "vendor_mpp_driver"];
+            /* Not critical; but camera_service unloads this host each time the
+             * camera app lets go of the camera, and init counted those clean
+             * exits as crashes: four in 240 s (open/close the camera a few
+             * times) and it held the host back for 240 s, no camera meanwhile.
+             * Allow 20 exits a minute, back off 60 s beyond that. */
+            critical = [0, 20, 60];
             camera_device :: device {
                  device0 :: deviceNode {
                      policy = 2;
