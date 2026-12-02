@@ -22,5 +22,6 @@ group("custom_config") {
     "power_config:power_mode_config_vendor",
     "power_config:poweroff_dialog_config",
     "telephony:telephony_config",
+    "timezone:timezone_config",
   ]
 }
