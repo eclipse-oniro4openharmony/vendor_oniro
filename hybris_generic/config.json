@@ -500,6 +500,164 @@
           ]
         }
       ]
+    },
+    {
+      "subsystem": "thirdparty",
+      "components": [
+        { "component": "cangjie_runtime", "features": [] }
+      ]
+    },
+    {
+      "subsystem": "arkcompiler",
+      "components": [
+        { "component": "cangjie_ark_interop", "features": [] }
+      ]
+    },
+    {
+      "subsystem": "arkui",
+      "components": [
+        { "component": "arkui_cangjie_wrapper", "features": [] }
+      ]
+    },
+    {
+      "subsystem": "ability",
+      "components": [
+        { "component": "ability_cangjie_wrapper", "features": [] }
+      ]
+    },
+    {
+      "subsystem": "hiviewdfx",
+      "components": [
+        { "component": "hiviewdfx_cangjie_wrapper", "features": [] }
+      ]
+    },
+    {
+      "subsystem": "global",
+      "components": [
+        { "component": "global_cangjie_wrapper", "features": [] }
+      ]
+    },
+    {
+      "subsystem": "window",
+      "components": [
+        { "component": "window_cangjie_wrapper", "features": [] }
+      ]
+    },
+    {
+      "subsystem": "graphic",
+      "components": [
+        { "component": "graphic_cangjie_wrapper", "features": [] }
+      ]
+    },
+    {
+      "subsystem": "multimedia",
+      "components": [
+        { "component": "multimedia_cangjie_wrapper", "features": [] }
+      ]
+    },
+    {
+      "subsystem": "communication",
+      "components": [
+        { "component": "netmanager_cangjie_wrapper", "features": [] },
+        { "component": "connectivity_cangjie_wrapper", "features": [] },
+        { "component": "communication_cangjie_wrapper", "features": [] }
+      ]
+    },
+    {
+      "subsystem": "telephony",
+      "components": [
+        { "component": "telephony_cangjie_wrapper", "features": [] }
+      ]
+    },
+    {
+      "subsystem": "powermgr",
+      "components": [
+        { "component": "powermgr_cangjie_wrapper", "features": [] }
+      ]
+    },
+    {
+      "subsystem": "startup",
+      "components": [
+        { "component": "startup_cangjie_wrapper", "features": [] }
+      ]
+    },
+    {
+      "subsystem": "web",
+      "components": [
+        { "component": "arkweb_cangjie_wrapper", "features": [] }
+      ]
+    },
+    {
+      "subsystem": "filemanagement",
+      "components": [
+        { "component": "filemanagement_cangjie_wrapper", "features": [] }
+      ]
+    },
+    {
+      "subsystem": "request",
+      "components": [
+        { "component": "request_cangjie_wrapper", "features": [] }
+      ]
+    },
+    {
+      "subsystem": "sensors",
+      "components": [
+        { "component": "sensors_cangjie_wrapper", "features": [] }
+      ]
+    },
+    {
+      "subsystem": "location",
+      "components": [
+        { "component": "location_cangjie_wrapper", "features": [] }
+      ]
+    },
+    {
+      "subsystem": "accesscontrol",
+      "components": [
+        { "component": "accesscontrol_cangjie_wrapper", "features": [] }
+      ]
+    },
+    {
+      "subsystem": "bundlemanager",
+      "components": [
+        { "component": "bundlemanager_cangjie_wrapper", "features": [] }
+      ]
+    },
+    {
+      "subsystem": "notification",
+      "components": [
+        { "component": "notification_cangjie_wrapper", "features": [] }
+      ]
+    },
+    {
+      "subsystem": "distributeddatamgr",
+      "components": [
+        { "component": "distributeddatamgr_cangjie_wrapper", "features": [] }
+      ]
+    },
+    {
+      "subsystem": "security",
+      "components": [
+        { "component": "security_cangjie_wrapper", "features": [] }
+      ]
+    },
+    {
+      "subsystem": "applications",
+      "components": [
+        { "component": "applications_cangjie_wrapper", "features": [] }
+      ]
+    },
+    {
+      "subsystem": "time",
+      "components": [
+        { "component": "time_cangjie_wrapper", "features": [] }
+      ]
+    },
+    {
+      "subsystem": "testfwk",
+      "components": [
+        { "component": "testfwk_cangjie_wrapper", "features": [] }
+      ]
     }
   ]
 }
