@@ -1,0 +1,18 @@
+{
+  "string": [
+    { "name": "module_desc", "value": "Asks before installing an app whose signature cannot be verified" },
+    { "name": "ability_desc", "value": "Install confirmation for unverified apps" },
+    { "name": "ability_label", "value": "Install prompt" },
+    { "name": "title", "value": "Install unverified app?" },
+    { "name": "reason_unsigned", "value": "This app is not signed, so its origin and integrity cannot be checked." },
+    { "name": "reason_untrusted", "value": "This app's signature cannot be verified. It may be signed by a source this device does not trust, such as another platform's store or a developer certificate made for a different device, or it may have been modified after signing." },
+    { "name": "reason_store_release_from_shell", "value": "This app store release was sent from a connected computer instead of being installed from its store." },
+    { "name": "harmonyos_note", "value": "It was built for HarmonyOS: features that rely on HarmonyOS services may not work." },
+    { "name": "limited_note", "value": "If you install it, it runs as a regular app with standard permissions only." },
+    { "name": "trust_note", "value": "Install it only if you trust where it came from." },
+    { "name": "version", "value": "Version %s" },
+    { "name": "closes_in", "value": "Closes in %d s" },
+    { "name": "deny", "value": "Don't install" },
+    { "name": "allow", "value": "Install anyway" }
+  ]
+}

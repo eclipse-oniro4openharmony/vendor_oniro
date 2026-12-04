@@ -32,6 +32,7 @@
         "//vendor/oniro/oniro-haps:oniro_custom_haps",
         "//vendor/oniro/wallpaper:oniro_wallpaper",
         "//vendor/oniro/location_timezone:location_timezone_group",
+        "//vendor/oniro/install_prompt:install_prompt",
         "//vendor/oniro/hybris_generic/etc:product_etc_conf",
         "//vendor/oniro/hybris_generic/hals/audio:hdf_audio_config",
         "//vendor/oniro/hybris_generic/hals/codec:hdf_codec_config",

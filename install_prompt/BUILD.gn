@@ -1,0 +1,46 @@
+# Copyright (c) 2026 Eclipse Oniro for OpenHarmony contributors.
+# SPDX-License-Identifier: Apache-2.0
+
+# The dialog the bundle manager shows before it installs a HAP that fails
+# signature verification, when persist.bms.unverified_hap.policy is "prompt"
+# (bundle_framework: services/bundlemgr/src/unverified_hap_policy.cpp).
+
+import("//build/ohos.gni")
+
+_part_name = "product_${device_name}"
+
+group("install_prompt") {
+  deps = [ ":install_prompt_hap" ]
+}
+
+ohos_hap("install_prompt_hap") {
+  hap_profile = "entry/src/main/module.json"
+  deps = [
+    ":install_prompt_js_assets",
+    ":install_prompt_resources",
+  ]
+
+  # apl system_basic and hos_system_app, for the float window; signed with the
+  # OpenHarmony profile release key like the other in-tree system HAPs
+  certificate_profile = "signature/org.oniroproject.installprompt.p7b"
+  hap_name = "install_prompt"
+  part_name = _part_name
+  module_install_dir = "app/org.oniroproject.installprompt"
+}
+
+ohos_js_assets("install_prompt_js_assets") {
+  hap_profile = "entry/src/main/module.json"
+  ets2abc = true
+  source_dir = "entry/src/main/ets"
+}
+
+ohos_app_scope("install_prompt_app_profile") {
+  app_profile = "AppScope/app.json"
+  sources = [ "AppScope/resources" ]
+}
+
+ohos_resources("install_prompt_resources") {
+  sources = [ "entry/src/main/resources" ]
+  deps = [ ":install_prompt_app_profile" ]
+  hap_profile = "entry/src/main/module.json"
+}

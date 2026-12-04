@@ -1,0 +1,10 @@
+{
+  "color": [
+    { "name": "scrim", "value": "#99000000" },
+    { "name": "card", "value": "#FFFFFFFF" },
+    { "name": "text_primary", "value": "#E6000000" },
+    { "name": "text_secondary", "value": "#99000000" },
+    { "name": "warning", "value": "#FFE88C12" },
+    { "name": "accent", "value": "#FF0A59F7" }
+  ]
+}
