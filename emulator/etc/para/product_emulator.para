@@ -47,3 +47,10 @@ persist.time.timezone=Europe/London
 # camera and video layers through its CPU YUV-to-RGBA path (graphic_2d
 # system_patch; other products leave this unset and use the GPU).
 const.rs.yuv_cpu_composition=true
+
+# HAPs whose signature cannot be verified (unsigned, untrusted or tampered;
+# bundle_framework system_patch 0003): install them without asking. "allow"
+# needs developer mode (on above); deny|prompt|allow, phones default to prompt
+# (org.oniroproject.installprompt, also preinstalled here). A persisted value
+# set with `param set` overrides this default.
+persist.bms.unverified_hap.policy=allow

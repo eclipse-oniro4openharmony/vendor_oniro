@@ -26,7 +26,8 @@
         "//vendor/oniro/emulator/hdf_config/uhdf:hdf_config",
         "//vendor/oniro/emulator/custom_conf:custom_config",
         "//vendor/oniro/emulator/image_conf:custom_image_conf",
-        "//vendor/oniro/wallpaper:oniro_wallpaper"
+        "//vendor/oniro/wallpaper:oniro_wallpaper",
+        "//vendor/oniro/install_prompt:install_prompt"
       ]
     }
   }

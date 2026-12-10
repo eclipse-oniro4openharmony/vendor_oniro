@@ -165,6 +165,10 @@
             "removable": true
         },
         {
+            "app_dir": "/system/app/org.oniroproject.installprompt",
+            "removable": false
+        },
+        {
             "app_dir": "/system/app/com.ohos.amsdialog",
             "removable": false
         },
