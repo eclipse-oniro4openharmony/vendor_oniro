@@ -72,6 +72,26 @@ ohos_prebuilt_etc("hybris_native_para") {
   part_name = "product_hybris_generic"
 }
 
+# Volla Tablet (mimir) per-device configs, selected at runtime the same way
+# (hardware=mimir is in its vendor_boot cmdline, kernel/mimir deviceinfo).
+ohos_prebuilt_etc("fstab_mimir") {
+  source = "./fstab/fstab.mimir"
+  install_images = [ vendor_base_dir ]
+  part_name = "product_hybris_generic"
+}
+
+ohos_prebuilt_etc("init_mimir_cfg") {
+  source = "./init/init.mimir.cfg"
+  install_images = [ vendor_base_dir ]
+  part_name = "product_hybris_generic"
+}
+
+ohos_prebuilt_etc("init_mimir_usb_cfg") {
+  source = "./init/init.mimir.usb.cfg"
+  install_images = [ vendor_base_dir ]
+  part_name = "product_hybris_generic"
+}
+
 # Volla Phone Plinius (ansuz) per-device configs. Selected at RUNTIME via
 # /vendor/etc/{fstab,init}.${ohos.boot.hardware}* (ohos.boot.hardware is
 # injected by the ansuz vendor_boot cmdline), so both device sets install
@@ -139,6 +159,13 @@ ohos_prebuilt_etc("device_para_bluejay") {
   part_name = "product_hybris_generic"
 }
 
+ohos_prebuilt_etc("device_para_mimir") {
+  source = "./param/device/mimir.para"
+  install_images = [ sys_prod_base_dir ]
+  relative_install_dir = "param/device"
+  part_name = "product_hybris_generic"
+}
+
 ohos_prebuilt_etc("device_para_x23") {
   source = "./param/device/x23.para"
   install_images = [ sys_prod_base_dir ]
@@ -171,10 +198,14 @@ group("product_etc_conf") {
     ":fstab_bluejay",
     ":init_bluejay_cfg",
     ":init_bluejay_usb_cfg",
+    ":fstab_mimir",
+    ":init_mimir_cfg",
+    ":init_mimir_usb_cfg",
     ":hybris_native_para",
     ":device_model_para_import",
     ":device_para_ansuz",
     ":device_para_bluejay",
+    ":device_para_mimir",
     ":device_para_x23",
   ]
 }
