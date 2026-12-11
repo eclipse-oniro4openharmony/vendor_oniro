@@ -47,10 +47,21 @@ ohos_prebuilt_etc("camera_profiles_bluejay") {
   module_install_dir = "devices/bluejay/etc/camera"
 }
 
+# Volla Tablet: back 4096x3072, front 3264x2448, YUV up to 1920x1080;
+# no 16:10 stream sizes, so "full" is 16:9.
+ohos_prebuilt_etc("camera_profiles_mimir") {
+  source = "devices/mimir/CameraProfiles.json"
+  install_enable = true
+  install_images = [ sys_prod_base_dir ]
+  part_name = "product_hybris_generic"
+  module_install_dir = "devices/mimir/etc/camera"
+}
+
 group("camera_config") {
   deps = [
     ":camera_profiles_ansuz",
     ":camera_profiles_bluejay",
+    ":camera_profiles_mimir",
     ":camera_profiles_x23",
   ]
 }
