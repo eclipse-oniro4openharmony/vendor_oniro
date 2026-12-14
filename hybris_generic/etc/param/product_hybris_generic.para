@@ -39,6 +39,12 @@ const.global.region=GB
 # the zone of the last fix.
 persist.time.timezone=Europe/Rome
 
+# Network location provider: the Oniro NLP app (vendor/oniro/oniro-haps,
+# "nlp"; BeaconDB). The location service connects to this bundle and ability
+# for network fixes; without the app installed it logs that no NLP is there.
+const.location.nlp_service_name=org.oniroproject.nlp
+const.location.nlp_ability_name=NlpService
+
 # Both phones are dual-SIM. sys_prod params load before /system's
 # telephony.para (first-write-wins for const.*), so this overrides its 1.
 # The Plinius RIL bridge serves slot1/slot2 (MAX_SLOTS in

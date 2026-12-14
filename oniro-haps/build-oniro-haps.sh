@@ -209,8 +209,13 @@ build_hvigor_app() {  # src_abs  self_signed  build_cmd
 # With a `cert` (a PEM chain for the same public test key) the signature carries
 # that chain instead of hapsigner's own OpenHarmonyApplication.pem; a rebuilt
 # platform app uses it to keep the stock leaf.
-sign_hap() {  # unsigned_hap  out_hap  bundle  apl  [profile]  [cert]
-  local unsigned="$1" out="$2" bundle="$3" apl="$4" profile="${5:-}" cert="${6:-}" w rc=0
+#
+# `privileges` (comma-separated) go into the generated profile's
+# app-privilege-capabilities, e.g. AllowAppUsePrivilegeExtension for an app
+# that declares a service extension (bms refuses it otherwise with 9568344
+# "not allow use privilege extension").
+sign_hap() {  # unsigned_hap  out_hap  bundle  apl  [profile]  [cert]  [privileges]
+  local unsigned="$1" out="$2" bundle="$3" apl="$4" profile="${5:-}" cert="${6:-}" privileges="${7:-}" w rc=0
   w="$(mktemp -d)"
   cp "${SIGN_DIST}/hap-sign-tool.jar" "${SIGN_DIST}/OpenHarmony.p12" \
      "${SIGN_DIST}/OpenHarmonyApplication.pem" "${SIGN_DIST}/OpenHarmonyProfileRelease.pem" \
@@ -232,6 +237,10 @@ sign_hap() {  # unsigned_hap  out_hap  bundle  apl  [profile]  [cert]
     system_basic|system_core)
       sed -i 's/"hos_normal_app"/"hos_system_app"/' "$w/profile.json" ;;
   esac
+  if [ -n "$privileges" ]; then
+    jq --arg p "$privileges" '."app-privilege-capabilities" = ($p | split(","))' \
+      "$w/profile.json" > "$w/profile.json.new" && mv "$w/profile.json.new" "$w/profile.json"
+  fi
   ( cd "$w"
     [ -n "$profile" ] || java -jar hap-sign-tool.jar sign-profile \
       -keyAlias "openharmony application profile release" -signAlg SHA256withECDSA \
@@ -250,12 +259,13 @@ OK_COUNT=0
 : > "$SHASUMS.new"
 
 process_app() {
-  local idx="$1" name apl self_signed cmd profile cert
+  local idx="$1" name apl self_signed cmd profile cert privileges
   name="$(jq -r ".apps[$idx].name" "$DESC")"
   want_app "$name" || { log "skip $name"; return 0; }
   apl="$(jq -r ".apps[$idx].apl // \"normal\"" "$DESC")"
   profile="$(jq -r ".apps[$idx].profile // empty" "$DESC")"
   cert="$(jq -r ".apps[$idx].cert // empty" "$DESC")"
+  privileges="$(jq -r ".apps[$idx].privileges // [] | join(\",\")" "$DESC")"
   self_signed="$(jq -r ".apps[$idx].self_signed // false" "$DESC")"
   cmd="$(jq -r ".apps[$idx].build_cmd // empty" "$DESC")"
   [ -n "$cmd" ] || cmd="$BUILD_CMD"
@@ -293,7 +303,7 @@ process_app() {
       unsigned="${SRCDIR}/${srcPath}/build/default/outputs/default/${unsigned_name}"
       [ -f "$unsigned" ] || die "$name: expected build output missing: $unsigned"
       bundle="${install_dir##*/}"
-      sign_hap "$unsigned" "${OUT_DIR}/${dest}" "$bundle" "$apl" "$profile" "$cert"
+      sign_hap "$unsigned" "${OUT_DIR}/${dest}" "$bundle" "$apl" "$profile" "$cert" "$privileges"
       if [ -n "$profile" ]; then
         log "  + ${dest}  <- ${unsigned_name} (signed with ${profile#"$SRCDIR"/})"
       else

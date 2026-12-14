@@ -40,6 +40,9 @@
     "sign with instead of hapsigner's own certificate. Keep keys of this file",
     "plain identifiers: gn's read_file turns JSON object keys into identifiers,",
     "so a key that is, say, a path fails gn gen.",
+    "'privileges' (optional) lists app-privilege-capabilities for the generated",
+    "provision profile, e.g. AllowAppUsePrivilegeExtension for an app with a",
+    "service extension.",
     "The set is OPT-IN: BUILD.gn",
     "generates no targets unless oniro_install_custom_haps=true (oniro_haps.gni),",
     "and preinstall-config only adds the matching BMS entries in that case.",
@@ -134,6 +137,20 @@
       "_note": "Super Bright Flashlight 1.1.0, the same app the Oniro App Store distributes (bundle com.huawei.ohos.superbrightflashlight, kept so store updates reach the preinstalled copy). It has two lights: the flash LED through the public CameraManager.setTorchMode (no permission needed; on/off only) and the screen at a chosen brightness and colour. The SceneBoard Control Center's flashlight tile is UI-only in the prebuilt 7.0 SceneBoard (its tap never calls setTorchMode), so this app is how the user switches the torch. It replaces org.oniroproject.flashlight (github.com/frankplus/oniro-flashlight), whose history was merged into this repository.",
       "modules": [
         { "srcPath": "./entry", "output": "entry-default-signed.hap", "dest": "SuperBrightFlashlight.hap", "install_dir": "app/com.huawei.ohos.superbrightflashlight" }
+      ]
+    },
+    {
+      "name": "nlp",
+      "git": "https://github.com/eclipse-oniro4openharmony/oniro-nlp.git",
+      "branch": "main",
+      "sha": "b272aa4eacc9c7548fa2407abe659dc546a6f05c",
+      "apl": "system_basic",
+      "privileges": [ "AllowAppUsePrivilegeExtension" ],
+      "license": "Apache-2.0",
+      "license_evidence": "LICENSE at the pinned sha is the Apache-2.0 text; all of its source was written for Oniro.",
+      "_note": "The network location provider: a service extension (NlpService) the location service connects to through const.location.nlp_service_name / nlp_ability_name (hybris_generic product para). It sends the nearby WiFi BSSIDs to BeaconDB (api.beacondb.net, open data) and falls back to the IP address; only while the location switch is on. system_basic for GET_WIFI_PEERS_MAC (else random BSSIDs); 'privileges' puts AllowAppUsePrivilegeExtension into the generated profile, since a service extension is a privileged one. Needs system_patch base/location/location 0001 (NLP fixes reported under the location service's identity).",
+      "modules": [
+        { "srcPath": "./entry", "output": "entry-default-signed.hap", "dest": "OniroNlp.hap", "install_dir": "app/org.oniroproject.nlp" }
       ]
     }
   ]
