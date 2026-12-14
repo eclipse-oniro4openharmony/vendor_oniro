@@ -33,6 +33,12 @@ const.global.language=en-Latn-GB
 const.global.locale=en-Latn-GB
 const.global.region=GB
 
+# Default time zone for a fresh userdata: CET. time.para in /system defaults
+# to Asia/Shanghai; this sys_prod file loads first and the first write wins.
+# Once the location switch is on, vendor/oniro/location_timezone moves it to
+# the zone of the last fix.
+persist.time.timezone=Europe/Rome
+
 # Both phones are dual-SIM. sys_prod params load before /system's
 # telephony.para (first-write-wins for const.*), so this overrides its 1.
 # The Plinius RIL bridge serves slot1/slot2 (MAX_SLOTS in
