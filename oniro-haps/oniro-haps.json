@@ -145,10 +145,10 @@
       "branch": "main",
       "sha": "b272aa4eacc9c7548fa2407abe659dc546a6f05c",
       "apl": "system_basic",
-      "privileges": [ "AllowAppUsePrivilegeExtension" ],
+      "privileges": [ "AllowAppUsePrivilegeExtension", "AllowAppDesktopIconHide" ],
       "license": "Apache-2.0",
       "license_evidence": "LICENSE at the pinned sha is the Apache-2.0 text; all of its source was written for Oniro.",
-      "_note": "The network location provider: a service extension (NlpService) the location service connects to through const.location.nlp_service_name / nlp_ability_name (hybris_generic product para). It sends the nearby WiFi BSSIDs to BeaconDB (api.beacondb.net, open data) and falls back to the IP address; only while the location switch is on. system_basic for GET_WIFI_PEERS_MAC (else random BSSIDs); 'privileges' puts AllowAppUsePrivilegeExtension into the generated profile, since a service extension is a privileged one. Needs system_patch base/location/location 0001 (NLP fixes reported under the location service's identity).",
+      "_note": "The network location provider: a service extension (NlpService) the location service connects to through const.location.nlp_service_name / nlp_ability_name (hybris_generic product para). It sends the nearby WiFi BSSIDs to BeaconDB (api.beacondb.net, open data) and falls back to the IP address; only while the location switch is on. system_basic for GET_WIFI_PEERS_MAC (else random BSSIDs); 'privileges' puts AllowAppUsePrivilegeExtension into the generated profile, since a service extension is a privileged one, and AllowAppDesktopIconHide, since the app has no UIAbility and bms would otherwise give it a default launcher icon. Needs system_patch base/location/location 0001 (NLP fixes reported under the location service's identity).",
       "modules": [
         { "srcPath": "./entry", "output": "entry-default-signed.hap", "dest": "OniroNlp.hap", "install_dir": "app/org.oniroproject.nlp" }
       ]
