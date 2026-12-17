@@ -25,3 +25,8 @@ const.product.name="Volla Tablet"
 # as manufacturer and model (base defaults "default" / "ohos").
 const.product.manufacturer=Volla
 const.product.model="Volla Tablet"
+
+# deviceInfo.deviceType (base default "default" from ohos.para): selects the
+# tablet resource qualifiers and layouts in system apps, and BMS matches HAP
+# deviceTypes against it.
+const.product.devicetype=tablet
