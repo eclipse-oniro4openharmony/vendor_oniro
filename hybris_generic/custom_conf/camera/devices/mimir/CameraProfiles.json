@@ -369,6 +369,7 @@
     }
   ],
   "metadata": {
-    "photoBrowserDisabled": true
+    "photoBrowserDisabled": true,
+    "isNotSupportedEfficientVideoFunction": true
   }
 }
