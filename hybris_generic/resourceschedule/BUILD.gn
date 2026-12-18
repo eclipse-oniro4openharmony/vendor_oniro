@@ -53,12 +53,32 @@ ohos_prebuilt_etc("socperf_resource_config") {
   part_name = "product_hybris_generic"
 }
 
+# Per-device configs. init.mimir.cfg puts /sys_prod/devices/mimir in
+# config_dir_layer; these services merge the layers instead of picking one file.
+foreach(file,
+        [
+          "soc_perf/socperf_boost_config",
+          "soc_perf/socperf_resource_config",
+          "ressched/res_sched_plugin_switch",
+        ]) {
+  ohos_prebuilt_etc(get_path_info(file, "name") + "_mimir") {
+    source = "devices/mimir/" + get_path_info(file, "name") + ".xml"
+    install_enable = true
+    install_images = [ sys_prod_base_dir ]
+    module_install_dir = "devices/mimir/etc/" + get_path_info(file, "dir")
+    part_name = "product_hybris_generic"
+  }
+}
+
 group("resourceschedule") {
   deps = [
     ":cgroup_action_config",
     ":res_sched_config",
     ":res_sched_plugin_switch",
+    ":res_sched_plugin_switch_mimir",
     ":socperf_boost_config",
+    ":socperf_boost_config_mimir",
     ":socperf_resource_config",
+    ":socperf_resource_config_mimir",
   ]
 }

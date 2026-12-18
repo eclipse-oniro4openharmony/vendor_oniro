@@ -1,0 +1,147 @@
+<?xml version='1.0' encoding="utf-8"?>
+<!--
+ * Copyright (c) 2026 Eclipse Oniro for OpenHarmony contributors.
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ -->
+<Configs>
+    <!--Volla Tablet (MT8781). Clock floors for interactions. Steady 60 fps
+        swipes do not depend on them: the render_service threads are SCHED_FIFO,
+        and init.mimir.cfg gives those a floor through
+        sched_util_clamp_min_rt_default.
+        Every id of the shared file is repeated here, see the resource file.-->
+    <cmd id="10000" name="app_start">
+        <Action>
+            <duration>1500</duration>
+            <lit_cpu_min_freq>2000000</lit_cpu_min_freq>
+            <big_cpu_min_freq>2200000</big_cpu_min_freq>
+        </Action>
+    </cmd>
+    <cmd id="10001" name="warm_start">
+        <Action>
+            <duration>500</duration>
+            <lit_cpu_min_freq>1800000</lit_cpu_min_freq>
+            <big_cpu_min_freq>1800000</big_cpu_min_freq>
+        </Action>
+    </cmd>
+    <cmd id="10002" name="window_switch">
+        <Action>
+            <duration>500</duration>
+            <lit_cpu_min_freq>1600000</lit_cpu_min_freq>
+            <big_cpu_min_freq>1500000</big_cpu_min_freq>
+        </Action>
+    </cmd>
+    <cmd id="10006" name="click_normal">
+        <Action>
+            <duration>250</duration>
+            <lit_cpu_min_freq>1600000</lit_cpu_min_freq>
+            <big_cpu_min_freq>1500000</big_cpu_min_freq>
+        </Action>
+    </cmd>
+    <cmd id="10007" name="push_page_start">
+        <Action>
+            <duration>500</duration>
+            <lit_cpu_min_freq>1600000</lit_cpu_min_freq>
+            <big_cpu_min_freq>1500000</big_cpu_min_freq>
+        </Action>
+    </cmd>
+    <cmd id="10008" name="list_fling">
+        <Action>
+            <duration>5000</duration>
+            <lit_cpu_min_freq>1600000</lit_cpu_min_freq>
+        </Action>
+    </cmd>
+    <cmd id="10009" name="slide_normal">
+        <Action>
+            <duration>5000</duration>
+            <lit_cpu_min_freq>1600000</lit_cpu_min_freq>
+        </Action>
+    </cmd>
+    <cmd id="10010" name="touch_down_up">
+        <Action>
+            <duration>1000</duration>
+            <lit_cpu_min_freq>1600000</lit_cpu_min_freq>
+        </Action>
+    </cmd>
+    <cmd id="10011" name="push_page_complete">
+        <Action>
+            <duration>500</duration>
+            <lit_cpu_min_freq>1600000</lit_cpu_min_freq>
+            <big_cpu_min_freq>1500000</big_cpu_min_freq>
+        </Action>
+    </cmd>
+    <cmd id="10012" name="web_gesture">
+        <Action>
+            <duration>5000</duration>
+            <lit_cpu_min_freq>1600000</lit_cpu_min_freq>
+            <big_cpu_min_freq>1500000</big_cpu_min_freq>
+        </Action>
+    </cmd>
+    <cmd id="10016" name="pop_page">
+        <Action>
+            <duration>500</duration>
+            <lit_cpu_min_freq>1600000</lit_cpu_min_freq>
+            <big_cpu_min_freq>1500000</big_cpu_min_freq>
+        </Action>
+    </cmd>
+    <!--Sent by render_service while it draws frames with 1, 2 or 3+ blurs:
+        repeated every second, switched off about 100 ms after the last frame.
+        These cover the home screen, whose touch events ressched rejects
+        because SceneBoard is never in its list of foreground apps.-->
+    <cmd id="10021" name="render_blur_1">
+        <Action>
+            <duration>1500</duration>
+            <lit_cpu_min_freq>1600000</lit_cpu_min_freq>
+        </Action>
+    </cmd>
+    <cmd id="10022" name="render_blur_2">
+        <Action>
+            <duration>1500</duration>
+            <lit_cpu_min_freq>1600000</lit_cpu_min_freq>
+        </Action>
+    </cmd>
+    <cmd id="10023" name="render_blur_3">
+        <Action>
+            <duration>1500</duration>
+            <lit_cpu_min_freq>1600000</lit_cpu_min_freq>
+        </Action>
+    </cmd>
+    <cmd id="10027" name="rotation">
+        <Action>
+            <duration>1000</duration>
+            <lit_cpu_min_freq>1800000</lit_cpu_min_freq>
+            <big_cpu_min_freq>1800000</big_cpu_min_freq>
+        </Action>
+    </cmd>
+    <cmd id="10028" name="screen_on">
+        <Action>
+            <duration>1000</duration>
+            <lit_cpu_min_freq>1800000</lit_cpu_min_freq>
+            <big_cpu_min_freq>1800000</big_cpu_min_freq>
+        </Action>
+    </cmd>
+    <cmd id="10030" name="remote_animation">
+        <Action>
+            <duration>1000</duration>
+            <lit_cpu_min_freq>1600000</lit_cpu_min_freq>
+            <big_cpu_min_freq>1500000</big_cpu_min_freq>
+        </Action>
+    </cmd>
+    <cmd id="10092" name="drag">
+        <Action>
+            <duration>5000</duration>
+            <lit_cpu_min_freq>1600000</lit_cpu_min_freq>
+        </Action>
+    </cmd>
+</Configs>
