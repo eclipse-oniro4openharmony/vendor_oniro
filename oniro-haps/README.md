@@ -62,6 +62,11 @@ bundles (see `gen_preinstall_list.py`). The camera, settings data, Settings and
 SceneBoard get no new entry there: they take over bundles the committed list already
 carries.
 
+The set also makes FlorisBoard the **default keyboard**: `oniro_haps.para`
+overrides `persist.sys.default_ime` from `/vendor/etc/param`, and the app is
+preinstalled as non-removable. A user's own keyboard choice is stored in `/data`
+and kept, so on an updated device the default changes only for fresh user data.
+
 Why off by default: these apps are built from sources outside this repository
 under licences that differ from the product's own — the app store is
 **GPL-3.0-or-later**. Shipping them in the default image would put that

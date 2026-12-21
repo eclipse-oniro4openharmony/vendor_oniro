@@ -50,9 +50,11 @@ def main() -> None:
             # removable.
             if app_dir in present:
                 continue
-            # Removable: these are add-on applications, not platform services,
-            # so the user must be able to uninstall them.
-            entries.append({'app_dir': app_dir, 'removable': True})
+            # Removable by default: these are add-on applications, not platform
+            # services, so the user must be able to uninstall them. An app the
+            # system depends on opts out with "removable": false.
+            entries.append({'app_dir': app_dir,
+                            'removable': app.get('removable', True)})
             present.add(app_dir)
 
     for app_dir in args.app_dir:

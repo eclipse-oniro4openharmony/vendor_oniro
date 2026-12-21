@@ -1,0 +1,10 @@
+# Copyright (c) 2026 Eclipse Oniro for OpenHarmony contributors.
+# SPDX-License-Identifier: Apache-2.0
+#
+# System defaults that only hold when the Oniro HAP set is in the image
+# (oniro_install_custom_haps). Installed to /vendor/etc/param, which init loads
+# before /system/etc/param, so these win over the stock values.
+
+# Default keyboard: FlorisBoard instead of the stock sample keyboard
+# (base/inputmethod/imf/etc/para/inputmethod.para). <bundle>/<extension ability>
+persist.sys.default_ime=dev.patrickgold.florisboard/InputMethodService

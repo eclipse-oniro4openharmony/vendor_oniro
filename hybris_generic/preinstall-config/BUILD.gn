@@ -22,7 +22,8 @@ import("//vendor/oniro/oniro-haps/oniro_haps.gni")
 #     oniro-haps.json;
 #   * the Waydroid front-end, when the product builds Android app
 #     support (hybris_generic_soc_feature_waydroid).
-# Everything added this way is removable: add-on applications, not platform.
+# Everything added this way is removable (add-on applications, not platform),
+# unless oniro-haps.json says otherwise.
 _install_list = "./install_list.json"
 _install_list_deps = []
 _extra_app_dirs = []

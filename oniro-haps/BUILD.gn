@@ -58,6 +58,16 @@ if (oniro_install_custom_haps) {
       _hap_targets += [ ":" + _name ]
     }
   }
+
+  # System defaults that depend on the set (FlorisBoard as default keyboard).
+  # /vendor is the one param layer above /system that every product has.
+  ohos_prebuilt_etc("oniro_haps_para") {
+    source = "oniro_haps.para"
+    install_images = [ vendor_base_dir ]
+    relative_install_dir = "param"
+    part_name = "product_${device_name}"
+  }
+  _hap_targets += [ ":oniro_haps_para" ]
 }
 
 group("oniro_custom_haps") {

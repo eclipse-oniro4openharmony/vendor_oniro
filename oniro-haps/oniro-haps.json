@@ -47,6 +47,9 @@
     "'privileges' (optional) lists app-privilege-capabilities for the generated",
     "provision profile, e.g. AllowAppUsePrivilegeExtension for an app with a",
     "service extension.",
+    "'removable' (optional, default true): false keeps the user from uninstalling",
+    "the app. FlorisBoard needs it because oniro_haps.para makes it the default",
+    "keyboard, and the input method service has no fallback if that is missing.",
     "The set is OPT-IN: BUILD.gn",
     "generates no targets unless oniro_install_custom_haps=true (oniro_haps.gni),",
     "and preinstall-config only adds the matching BMS entries in that case.",
@@ -80,6 +83,7 @@
       "branch": "main",
       "sha": "e2ef78e1e68e8f76b4003ed458bd2ef999772eff",
       "apl": "normal",
+      "removable": false,
       "license": "Apache-2.0",
       "license_evidence": "LICENSE at the pinned sha is the Apache-2.0 text (added 2026-11-17); upstream FlorisBoard (https://github.com/florisboard/florisboard), whose layouts and settings the port reuses, is Apache-2.0.",
       "modules": [
