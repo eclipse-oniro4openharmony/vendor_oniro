@@ -5,14 +5,15 @@ ship on top of the stock OpenHarmony HAP set — the Oniro app store, the
 FlorisBoard IME, a rebuild of the platform **camera** carrying a rotation
 fix, a rebuild of the platform **settings data** provider with Oniro
 defaults (lock screen sounds off), a rebuild of the platform **Settings** with the Oniro
-logo on its About card, and the **Super Bright Flashlight** app. They are **opt-in** and **all or nothing**: one gn arg,
+logo on its About card, a rebuild of **SceneBoard** (launcher, system UI, lock
+screen) with Oniro fixes, and the **Super Bright Flashlight** app. They are **opt-in** and **all or nothing**: one gn arg,
 `oniro_install_custom_haps`, takes the whole set or none of it. The default
 product build installs none of them.
 
-> The system shell (SystemUI / Launcher / Settings) is provided by **SceneBoard**
+> The system shell (SystemUI / Launcher) is provided by **SceneBoard**
 > (`window_manager_use_sceneboard`), so the app store and FlorisBoard only *add*
 > bundles — nothing stock is swapped out for those. (The camera, settings
-> data and Settings are the exception and replace a stock hap.) Earlier revisions carried
+> data, Settings and SceneBoard are the exception and replace stock haps.) Earlier revisions carried
 > Oniro-customized SystemUI / Launcher / Settings HAPs and reached into
 > `applications/standard/hap` via a gn `oniro_ui_flavor` switch; both were dropped
 > once the tree moved to SceneBoard.
@@ -57,8 +58,8 @@ one-line `sub_component` addition.
 with the default `false` the group is empty and the image gets no Oniro-built
 HAP. The same arg drives `preinstall-config`, which regenerates
 `install_list.json` from `oniro-haps.json` so BMS actually preinstalls the added
-bundles (see `gen_preinstall_list.py`). The camera, settings data and Settings
-get no new entry there: they take over bundles the committed list already
+bundles (see `gen_preinstall_list.py`). The camera, settings data, Settings and
+SceneBoard get no new entry there: they take over bundles the committed list already
 carries.
 
 Why off by default: these apps are built from sources outside this repository
@@ -244,6 +245,45 @@ python3 vendor/oniro/oniro-haps/branding/make_about_card.py \
 `app/com.ohos.settings/Settings.hap`. **With the arg off, the stock Settings
 ships with the OpenHarmony logo.** When upstream Settings moves on, rebase the
 fork and re-pin it, as for the camera.
+
+## SceneBoard: launcher and system UI fixes
+
+`com.ohos.sceneboard` is the launcher, system UI, lock screen and window shell.
+It is built from its public source, pinned to
+`eclipse-oniro4openharmony/window_scene_board`, which follows upstream's
+`OpenHarmony-7.0-Release` and adds these fixes:
+
+* apps open with an animation from their icon,
+* no white strip when swiping in an open folder,
+* the Control Center flashlight tile follows the torch (upstream made the tile
+  work after the prebuilt was built),
+* web media does not pause just after it starts (device_board_oniro issue 15),
+* import paths that only resolved on a case-insensitive file system.
+
+All four haps of `app/SceneBoard` (`SceneBoard`, `NotificationManagement`,
+`ThemeService`, `ThemeComponent`) are rebuilt together, for the same
+`apiReleaseType` reason as the camera picker. They are signed with upstream's
+`signature/sceneboard.p7b` (byte-identical to the profile in the stock haps) and
+the stock certificate chain.
+
+Two keys are specific to this entry:
+
+* **`"cmdtools": "26"`** — the project model needs the command-line tools 26
+  (hvigor 6.26). The driver looks in `$OHOS_CMDTOOLS_26`, else
+  `~/command-line-tools-26`; the other apps keep using the ones in `PATH`.
+* **`"sdk_patch"`** — the source uses system interfaces that no SDK declares and
+  brings a script that adds them to one. The driver runs it on a private copy of
+  that API level (3.3 GB) in `out/oniro-haps/sdk/sceneboard`, never on the
+  shared SDK. The level is named `26.0.0`: if your SDK dir only has the `26`
+  from above, run `ln -s 26 ~/setup-ohos-sdk/linux/26.0.0`. Files the script
+  reports as missing are normal: they are not part of the public source.
+
+`hvigor-obfuscation=false` in the `build_cmd` matches the prebuilt, which is not
+obfuscated.
+
+`oniro_install_custom_haps` drops the four stock targets in
+`applications/standard/hap/BUILD.gn`. **With the arg off, the stock SceneBoard
+ships without these fixes.**
 
 ## Signing note
 

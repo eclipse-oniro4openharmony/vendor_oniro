@@ -7,8 +7,9 @@
 #
 # The Oniro-customized HAPs (the Oniro app store, the FlorisBoard IME, a
 # rotation-fixed build of the platform camera, the settings data provider
-# with Oniro defaults, and a build of the platform Settings with the Oniro logo on its About
-# card) are NOT committed as binaries. This script CLONES each app from its pinned remote git
+# with Oniro defaults, a build of the platform Settings with the Oniro logo on
+# its About card, and a build of SceneBoard with Oniro fixes) are NOT committed
+# as binaries. This script CLONES each app from its pinned remote git
 # repo (git+branch+sha in oniro-haps.json) into out/oniro-haps/src/<app> (cached,
 # reused at the pinned sha) and builds it, so the release is reproducible from
 # upstream. The committed oniro-haps.json IS the Bucket-4a provenance (source-repo
@@ -28,10 +29,9 @@
 # vendor/oniro/hybris_generic/bundle.json.
 #
 # Most of these apps only add bundles, leaving applications/standard/hap a
-# pristine mirror. The camera, settings data and Settings are the exception:
-# they replace the stock Camera.hap / SettingsData.hap / Settings.hap at the
-# same install paths, so the same gn arg drops camera_hap / settingsData_hap /
-# settings_hap over there.
+# pristine mirror. The camera, settings data, Settings and SceneBoard are the
+# exception: they replace the stock haps at the same install paths, so the same
+# gn arg drops the stock targets over there.
 # See README.md.
 #
 # Signing is deterministic and host-independent: the driver nulls each app's
@@ -47,6 +47,10 @@
 # An app may also give a "cert" (tree-relative PEM chain for the same public
 # test key) to sign with instead of hapsigner's own certificate (Settings: the
 # stock hap's chain, so the rebuild carries the same chain and profile).
+# An app may need newer command-line tools than the default ones ("cmdtools": the
+# major version) and an SDK with its own API declarations added ("sdk_patch": a
+# script in its source that patches the SDK dir given as argument). The script
+# runs on a private copy under out/oniro-haps/sdk, never on the shared SDK.
 # Needs network (git clone + ohpm install on a fresh clone).
 
 set -euo pipefail
@@ -58,6 +62,7 @@ DESC="${SCRIPT_DIR}/oniro-haps.json"
 OUT_DIR="${SCRIPT_DIR}/haps"
 SHASUMS="${OUT_DIR}/SHA256SUMS"
 SRC_CACHE="${ROOT}/out/oniro-haps/src"   # cloned sources (gitignored out/)
+SDK_CACHE="${ROOT}/out/oniro-haps/sdk"   # per-app patched SDK copies ("sdk_patch")
 
 # --- defaults / flags --------------------------------------------------------
 SDK="${OHOS_SDK_HOME:-$HOME/setup-ohos-sdk/linux}"
@@ -77,6 +82,9 @@ Usage: $(basename "$0") [options]
   --sdk PATH      OpenHarmony SDK base dir (default: \$OHOS_SDK_HOME or
                   \$HOME/setup-ohos-sdk/linux)
   -h, --help      This help
+
+Apps with "cmdtools": "N" use the command-line tools in \$OHOS_CMDTOOLS_N
+(default: \$HOME/command-line-tools-N).
 EOF
 }
 
@@ -163,6 +171,37 @@ prepare_clone() {  # idx
   SRCDIR="$dir"
 }
 
+# Find the command-line tools with major version $1 -> sets APP_TOOLS (their bin dir).
+find_cmdtools() {  # major
+  local var="OHOS_CMDTOOLS_$1" home
+  home="${!var:-$HOME/command-line-tools-$1}"
+  [ -x "$home/bin/hvigorw" ] \
+    || die "command-line tools $1 not found at: $home (set \$$var)"
+  APP_TOOLS="$home/bin"
+}
+
+# Copy the API level $2 of the SDK and let the app's own script patch the copy
+# -> sets APP_SDK. The copy is reused until the app's pinned sha changes.
+prepare_patched_sdk() {  # name  level  script
+  local name="$1" level="$2" script="${SRCDIR}/$3" src dir stamp
+  [ -f "$script" ] || die "$name: SDK patch script missing: $script"
+  src="$(readlink -f "$SDK/$level")"
+  [ -d "$src/ets" ] || die "$name: SDK level $level not found in $SDK"
+  dir="${SDK_CACHE}/${name}"
+  stamp="$src $(git -C "$SRCDIR" rev-parse HEAD)"
+  if [ "$(cat "$dir/.stamp" 2>/dev/null)" != "$stamp" ]; then
+    log "patch a copy of the SDK $level for $name ..."
+    rm -rf "$dir"; mkdir -p "$dir"
+    cp -a --reflink=auto "$src" "$dir/$level"
+    # The script logs a failed copy and still exits 0, so look for one in its output.
+    node "$script" "$dir/$level" > "$dir/patch.log" 2>&1 || die "$name: $script failed"
+    ! grep -E "(copyFile|removeFile|replaceFile) fail|update SDK interface error" "$dir/patch.log" >&2 \
+      || die "$name: $script reported errors"
+    echo "$stamp" > "$dir/.stamp"
+  fi
+  APP_SDK="$dir"
+}
+
 # Build a hvigor app UNSIGNED. The repos' encrypted-password signingConfigs are
 # tied to per-machine DevEco material and fail off-host, so we null the product
 # signingConfig (hvigor then skips SignHap and emits -unsigned.hap for every
@@ -172,15 +211,18 @@ prepare_clone() {  # idx
 # off-host, and its exact certificate/profile has to survive (see the camera's
 # _note in oniro-haps.json). There we leave build-profile.json5 alone and take
 # hvigor's -signed.hap as-is.
-build_hvigor_app() {  # src_abs  self_signed  build_cmd
-  local src="$1" self_signed="$2" cmd="$3"
+build_hvigor_app() {  # src_abs  self_signed  build_cmd  [sdk]  [tools_bin]
+  local src="$1" self_signed="$2" cmd="$3" sdk="${4:-$SDK}" tools="${5:-}" hvigorw="$HVIGORW"
+  [ -z "$tools" ] || hvigorw="$tools/hvigorw"
   local bp="${src}/build-profile.json5" bak rc=0
   bak="$(mktemp)"; cp "$bp" "$bak"
   if [ "$self_signed" != "true" ]; then
     sed -i -E 's/("signingConfig"[[:space:]]*:[[:space:]]*)"[^"]*"/\1""/g' "$bp"
   fi
   if ! ( cd "$src"
-         printf 'sdk.dir=%s\nnodejs.dir=%s\n' "$SDK" "$NODE_DIR" > local.properties
+         if [ -n "$tools" ]; then export PATH="$tools:$PATH"; fi
+         if [ "$sdk" != "$SDK" ]; then export OHOS_BASE_SDK_HOME="$sdk"; fi
+         printf 'sdk.dir=%s\nnodejs.dir=%s\n' "$sdk" "$NODE_DIR" > local.properties
          if [ "$SKIP_DEPS" -eq 0 ] && { [ "$FORCE_DEPS" -eq 1 ] || [ ! -d "$src/oh_modules" ]; }; then
            log "ohpm install in $(basename "$src") ..."
            ohpm install --all >/dev/null 2>&1 || ohpm install >/dev/null 2>&1 \
@@ -192,7 +234,7 @@ build_hvigor_app() {  # src_abs  self_signed  build_cmd
            log "hvigor assembleHap (unsigned) in $(basename "$src") ..."
          fi
          # shellcheck disable=SC2086
-         "$HVIGORW" $cmd >/dev/null ); then
+         "$hvigorw" $cmd >/dev/null ); then
     rc=1
   fi
   cp "$bak" "$bp"; rm -f "$bak"
@@ -259,7 +301,7 @@ OK_COUNT=0
 : > "$SHASUMS.new"
 
 process_app() {
-  local idx="$1" name apl self_signed cmd profile cert privileges
+  local idx="$1" name apl self_signed cmd profile cert privileges cmdtools sdk_patch
   name="$(jq -r ".apps[$idx].name" "$DESC")"
   want_app "$name" || { log "skip $name"; return 0; }
   apl="$(jq -r ".apps[$idx].apl // \"normal\"" "$DESC")"
@@ -269,6 +311,10 @@ process_app() {
   self_signed="$(jq -r ".apps[$idx].self_signed // false" "$DESC")"
   cmd="$(jq -r ".apps[$idx].build_cmd // empty" "$DESC")"
   [ -n "$cmd" ] || cmd="$BUILD_CMD"
+  cmdtools="$(jq -r ".apps[$idx].cmdtools // empty" "$DESC")"
+  sdk_patch="$(jq -r ".apps[$idx].sdk_patch.script // empty" "$DESC")"
+  APP_TOOLS="" APP_SDK="$SDK"
+  [ -z "$cmdtools" ] || find_cmdtools "$cmdtools"
 
   prepare_clone "$idx"
   if [ -n "$(jq -r ".apps[$idx].path // empty" "$DESC")" ]; then
@@ -276,7 +322,10 @@ process_app() {
   else
     log "=== $name ($(jq -r ".apps[$idx].git" "$DESC") @ $(git -C "$SRCDIR" rev-parse --short HEAD)) ==="
   fi
-  build_hvigor_app "$SRCDIR" "$self_signed" "$cmd"
+  if [ -n "$sdk_patch" ]; then
+    prepare_patched_sdk "$name" "$(jq -r ".apps[$idx].sdk_patch.level" "$DESC")" "$sdk_patch"
+  fi
+  build_hvigor_app "$SRCDIR" "$self_signed" "$cmd" "$APP_SDK" "$APP_TOOLS"
   if [ -n "$profile" ]; then
     profile="${SRCDIR}/${profile}"
     [ -f "$profile" ] || die "$name: provision profile missing: $profile"

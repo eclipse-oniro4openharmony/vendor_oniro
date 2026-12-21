@@ -32,14 +32,18 @@
     "WIRING: BUILD.gn's group('oniro_custom_haps') is listed in the product's",
     "bundle.json sub_component (vendor/oniro/hybris_generic). No",
     "applications/standard/hap patch is needed for the ADD-ON apps. The camera,",
-    "settingsdata and settings are the exception: each replaces a stock hap",
-    "installing the same path, so a product-scoped patch there drops camera_hap,",
-    "settingsData_hap and settings_hap under the same gn arg.",
+    "settingsdata, settings and sceneboard are the exception: each replaces stock",
+    "haps installing the same paths, so a product-scoped patch there drops the",
+    "stock targets under the same gn arg.",
     "",
     "'cert' (optional, tree-relative) is a PEM chain for the public test key to",
     "sign with instead of hapsigner's own certificate. Keep keys of this file",
     "plain identifiers: gn's read_file turns JSON object keys into identifiers,",
     "so a key that is, say, a path fails gn gen.",
+    "'cmdtools' (optional) is the major version of the command-line tools to build",
+    "with ($OHOS_CMDTOOLS_<N>, else ~/command-line-tools-<N>). 'sdk_patch'",
+    "(optional) names a script in the app's source that patches the SDK of API",
+    "'level'; the driver runs it on a private copy.",
     "'privileges' (optional) lists app-privilege-capabilities for the generated",
     "provision profile, e.g. AllowAppUsePrivilegeExtension for an app with a",
     "service extension.",
@@ -127,6 +131,26 @@
       ]
     },
     {
+      "name": "sceneboard",
+      "git": "https://github.com/eclipse-oniro4openharmony/window_scene_board.git",
+      "branch": "OpenHarmony-7.0-Release",
+      "sha": "0727e3d762153b0b8aca3aadfc90b1d7c5aacf93",
+      "license": "Apache-2.0",
+      "license_evidence": "LICENSE at the pinned sha is Apache-2.0 (fork of eclipse-oniro-mirrors/window_scene_board, itself a mirror of gitcode openharmony/window_scene_board); the fork only adds fixes on top of upstream.",
+      "profile": "signature/sceneboard.p7b",
+      "cert": "applications/standard/camera/signature/OpenHarmony.cer",
+      "cmdtools": "26",
+      "sdk_patch": { "script": "hvigor/update-sdk-interface.js", "level": "26.0.0" },
+      "build_cmd": "hvigorw assembleHap --mode module -p module=phone_sceneboard,default_notificationmanagement,themeservice_core,themecomponent -p product=default --no-daemon -p debuggable=false -p build_mode=release -p hvigor-obfuscation=false",
+      "_note": "Replaces the STOCK com.ohos.sceneboard (launcher, system UI, lock screen), so applications/standard/hap drops the four app/SceneBoard haps under the same gn arg. All four are rebuilt because bms rejects a bundle dir with mixed apiReleaseType: the prebuilts are 'Beta', a rebuild is 'Release'. The fork follows upstream OpenHarmony-7.0-Release (5289e9d9, newer than be9d5d0a, the source of the prebuilt) and adds the app launch animation, the folder swipe fix, the flashlight tile sync, the duplicate media card fix (device_board_oniro issue 15) and an import path fix for Linux. 'profile' and 'cert' are the stock ones. See README.md for 'cmdtools' and 'sdk_patch'.",
+      "modules": [
+        { "srcPath": "./product/phone", "output": "phone_sceneboard-default-signed.hap", "dest": "SceneBoard.hap", "install_dir": "app/SceneBoard" },
+        { "srcPath": "./feature/notification/notificationmanagement", "output": "default_notificationmanagement-default-signed.hap", "dest": "NotificationManagement.hap", "install_dir": "app/SceneBoard" },
+        { "srcPath": "./feature/themeservice/themeservice_core", "output": "themeservice_core-default-signed.hap", "dest": "ThemeService.hap", "install_dir": "app/SceneBoard" },
+        { "srcPath": "./feature/themecomponent", "output": "themecomponent-default-signed.hap", "dest": "ThemeComponent.hap", "install_dir": "app/SceneBoard" }
+      ]
+    },
+    {
       "name": "flashlight",
       "git": "https://github.com/eclipse-oniro4openharmony/app-SuperBrightFlashlight.git",
       "branch": "main",
@@ -134,7 +158,7 @@
       "apl": "normal",
       "license": "Apache-2.0",
       "license_evidence": "LICENSE at the pinned sha is the Apache-2.0 text; the source files written for Oniro carry the Apache-2.0 header.",
-      "_note": "Super Bright Flashlight 1.1.0, the same app the Oniro App Store distributes (bundle com.huawei.ohos.superbrightflashlight, kept so store updates reach the preinstalled copy). It has two lights: the flash LED through the public CameraManager.setTorchMode (no permission needed; on/off only) and the screen at a chosen brightness and colour. The SceneBoard Control Center's flashlight tile is UI-only in the prebuilt 7.0 SceneBoard (its tap never calls setTorchMode), so this app is how the user switches the torch. It replaces org.oniroproject.flashlight (github.com/frankplus/oniro-flashlight), whose history was merged into this repository.",
+      "_note": "Super Bright Flashlight 1.1.0, the same app the Oniro App Store distributes (bundle com.huawei.ohos.superbrightflashlight, kept so store updates reach the preinstalled copy). It has two lights: the flash LED through the public CameraManager.setTorchMode (no permission needed; on/off only) and the screen at a chosen brightness and colour. The Control Center's flashlight tile also switches the torch in the SceneBoard of this set and stays in sync with this app; in the stock prebuilt SceneBoard the tile does nothing. It replaces org.oniroproject.flashlight (github.com/frankplus/oniro-flashlight), whose history was merged into this repository.",
       "modules": [
         { "srcPath": "./entry", "output": "entry-default-signed.hap", "dest": "SuperBrightFlashlight.hap", "install_dir": "app/com.huawei.ohos.superbrightflashlight" }
       ]
