@@ -38,6 +38,13 @@ const.product.preview.enable_uiservice=false
 const.product.preview.device_config=2
 persist.systemui.live2=true
 
+# Auto-rotation: the axes of the virtual accelerometer (window_manager
+# system_patch 0001), see display_manager_config.xml.
+const.window.gravity_sensor_frame=android
+# On until the user locks it (SceneBoard fork), for the rotate buttons of the
+# device window (run.sh --display device).
+const.oniro.auto_rotate_default=1
+
 # Default time zone, matching the GB region above. time.para in /system
 # defaults to Asia/Shanghai; this /chipset-layer file is loaded first and the
 # first write wins. It only seeds a fresh userdata.

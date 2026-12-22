@@ -1,0 +1,11 @@
+# Copyright (c) 2026 Eclipse Oniro for OpenHarmony contributors.
+# SPDX-License-Identifier: Apache-2.0
+
+# Watch emulator only. const.product.devicetype=wearable comes from the
+# --device-type build option.
+
+# Display 0 is round (window_manager ScreenShape::ROUND).
+const.window.screen_shape=0:1
+# The system HAPs only declare "default" and "tablet": without this, bms
+# rejects them on a wearable, SceneBoard included.
+const.bms.supportAppTypes=default,wearable

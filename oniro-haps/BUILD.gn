@@ -44,8 +44,14 @@ if (oniro_install_custom_haps) {
   # Read inside the branch: gn rejects a file-scope variable that goes out of
   # scope unused, which is what happens on the default (opt-out) path.
   _desc = read_file("oniro-haps.json", "json")
+  _is_watch = product_name == "emulator_watch_x86_64"
   foreach(app, _desc.apps) {
-    foreach(mod, app.modules) {
+    _modules = []  # gn does not let a non-empty list be replaced
+    _modules = app.modules
+    if (_is_watch && defined(app.watch) && !app.watch) {
+      _modules = []
+    }
+    foreach(mod, _modules) {
       _name = string_replace(mod.dest, ".hap", "_hap")
       ohos_prebuilt_etc(_name) {
         source = "haps/" + mod.dest
@@ -59,15 +65,18 @@ if (oniro_install_custom_haps) {
     }
   }
 
-  # System defaults that depend on the set (FlorisBoard as default keyboard).
+  # System defaults that depend on the set (FlorisBoard as default keyboard,
+  # which the watch does not get).
   # /vendor is the one param layer above /system that every product has.
-  ohos_prebuilt_etc("oniro_haps_para") {
-    source = "oniro_haps.para"
-    install_images = [ vendor_base_dir ]
-    relative_install_dir = "param"
-    part_name = "product_${device_name}"
+  if (!_is_watch) {
+    ohos_prebuilt_etc("oniro_haps_para") {
+      source = "oniro_haps.para"
+      install_images = [ vendor_base_dir ]
+      relative_install_dir = "param"
+      part_name = "product_${device_name}"
+    }
+    _hap_targets += [ ":oniro_haps_para" ]
   }
-  _hap_targets += [ ":oniro_haps_para" ]
 }
 
 group("oniro_custom_haps") {

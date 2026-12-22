@@ -27,6 +27,8 @@ def main() -> None:
                     help='oniro-haps.json (omit when the Oniro HAP set is off)')
     ap.add_argument('--app-dir', action='append', default=[],
                     help='extra removable app dir, e.g. /system/app/<bundle>')
+    ap.add_argument('--watch', action='store_true',
+                    help='leave out the apps marked "watch": false')
     ap.add_argument('--output', required=True)
     args = ap.parse_args()
 
@@ -41,6 +43,8 @@ def main() -> None:
     present = {e.get('app_dir') for e in entries}
 
     for app in descriptor['apps']:
+        if args.watch and not app.get('watch', True):
+            continue
         for module in app['modules']:
             app_dir = '/system/' + module['install_dir']
             # Already listed, so leave it alone. This is what keeps an app that

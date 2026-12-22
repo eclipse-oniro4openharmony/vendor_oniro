@@ -29,7 +29,12 @@ ohos_prebuilt_etc("window_manager_config") {
 }
 
 ohos_prebuilt_etc("display_manager_config") {
-    source = "display_manager_config.xml"
+    # The watch emulator only differs in its dpi (466x466 at 320).
+    if (product_name == "emulator_watch_x86_64") {
+        source = "display_manager_config_watch.xml"
+    } else {
+        source = "display_manager_config.xml"
+    }
     output = "display_manager_config.xml"
     install_enable = true
     install_images = [ vendor_base_dir ]

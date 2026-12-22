@@ -47,6 +47,8 @@
     "'privileges' (optional) lists app-privilege-capabilities for the generated",
     "provision profile, e.g. AllowAppUsePrivilegeExtension for an app with a",
     "service extension.",
+    "'watch' (optional, default true): false leaves the app out of the watch",
+    "emulator, whose round screen it has no layout for.",
     "'removable' (optional, default true): false keeps the user from uninstalling",
     "the app. FlorisBoard needs it because oniro_haps.para makes it the default",
     "keyboard, and the input method service has no fallback if that is missing.",
@@ -67,6 +69,7 @@
   "apps": [
     {
       "name": "appstore",
+      "watch": false,
       "git": "https://github.com/eclipse-oniro4openharmony/f-oh.git",
       "branch": "oniro",
       "sha": "bd12526a77dec1fdcae99a64d670f44e20679176",
@@ -79,6 +82,7 @@
     },
     {
       "name": "florisboard",
+      "watch": false,
       "git": "https://github.com/frankplus/Floris-OH.git",
       "branch": "main",
       "sha": "e2ef78e1e68e8f76b4003ed458bd2ef999772eff",
@@ -138,7 +142,7 @@
       "name": "sceneboard",
       "git": "https://github.com/eclipse-oniro4openharmony/window_scene_board.git",
       "branch": "OpenHarmony-7.0-Release",
-      "sha": "0727e3d762153b0b8aca3aadfc90b1d7c5aacf93",
+      "sha": "c2b7a27619607ba1795232bf6beff95a76fa4a54",
       "license": "Apache-2.0",
       "license_evidence": "LICENSE at the pinned sha is Apache-2.0 (fork of eclipse-oniro-mirrors/window_scene_board, itself a mirror of gitcode openharmony/window_scene_board); the fork only adds fixes on top of upstream.",
       "profile": "signature/sceneboard.p7b",
@@ -146,7 +150,7 @@
       "cmdtools": "26",
       "sdk_patch": { "script": "hvigor/update-sdk-interface.js", "level": "26.0.0" },
       "build_cmd": "hvigorw assembleHap --mode module -p module=phone_sceneboard,default_notificationmanagement,themeservice_core,themecomponent -p product=default --no-daemon -p debuggable=false -p build_mode=release -p hvigor-obfuscation=false",
-      "_note": "Replaces the STOCK com.ohos.sceneboard (launcher, system UI, lock screen), so applications/standard/hap drops the four app/SceneBoard haps under the same gn arg. All four are rebuilt because bms rejects a bundle dir with mixed apiReleaseType: the prebuilts are 'Beta', a rebuild is 'Release'. The fork follows upstream OpenHarmony-7.0-Release (5289e9d9, newer than be9d5d0a, the source of the prebuilt) and adds the app launch animation, the folder swipe fix, the flashlight tile sync, the duplicate media card fix (device_board_oniro issue 15) and an import path fix for Linux. 'profile' and 'cert' are the stock ones. See README.md for 'cmdtools' and 'sdk_patch'.",
+      "_note": "Replaces the STOCK com.ohos.sceneboard (launcher, system UI, lock screen), so applications/standard/hap drops the four app/SceneBoard haps under the same gn arg. All four are rebuilt because bms rejects a bundle dir with mixed apiReleaseType: the prebuilts are 'Beta', a rebuild is 'Release'. The fork follows upstream OpenHarmony-7.0-Release (5289e9d9, newer than be9d5d0a, the source of the prebuilt) and adds the app launch animation, the folder swipe fix, the flashlight tile sync, the duplicate media card fix (device_board_oniro issue 15), an import path fix for Linux, the shell of the watch emulator (only on a wearable) and a product default for auto-rotation (const.oniro.auto_rotate_default). 'profile' and 'cert' are the stock ones. See README.md for 'cmdtools' and 'sdk_patch'.",
       "modules": [
         { "srcPath": "./product/phone", "output": "phone_sceneboard-default-signed.hap", "dest": "SceneBoard.hap", "install_dir": "app/SceneBoard" },
         { "srcPath": "./feature/notification/notificationmanagement", "output": "default_notificationmanagement-default-signed.hap", "dest": "NotificationManagement.hap", "install_dir": "app/SceneBoard" },
@@ -156,6 +160,7 @@
     },
     {
       "name": "flashlight",
+      "watch": false,
       "git": "https://github.com/eclipse-oniro4openharmony/app-SuperBrightFlashlight.git",
       "branch": "main",
       "sha": "e60c8434a23d478d344d42806798950d987a0189",
@@ -169,6 +174,7 @@
     },
     {
       "name": "nlp",
+      "watch": false,
       "git": "https://github.com/eclipse-oniro4openharmony/oniro-nlp.git",
       "branch": "main",
       "sha": "b272aa4eacc9c7548fa2407abe659dc546a6f05c",
