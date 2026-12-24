@@ -142,7 +142,7 @@
       "name": "sceneboard",
       "git": "https://github.com/eclipse-oniro4openharmony/window_scene_board.git",
       "branch": "OpenHarmony-7.0-Release",
-      "sha": "c2b7a27619607ba1795232bf6beff95a76fa4a54",
+      "sha": "35ec085430a7e24aca29e49a03ec0da595e5906f",
       "license": "Apache-2.0",
       "license_evidence": "LICENSE at the pinned sha is Apache-2.0 (fork of eclipse-oniro-mirrors/window_scene_board, itself a mirror of gitcode openharmony/window_scene_board); the fork only adds fixes on top of upstream.",
       "profile": "signature/sceneboard.p7b",
@@ -150,7 +150,7 @@
       "cmdtools": "26",
       "sdk_patch": { "script": "hvigor/update-sdk-interface.js", "level": "26.0.0" },
       "build_cmd": "hvigorw assembleHap --mode module -p module=phone_sceneboard,default_notificationmanagement,themeservice_core,themecomponent -p product=default --no-daemon -p debuggable=false -p build_mode=release -p hvigor-obfuscation=false",
-      "_note": "Replaces the STOCK com.ohos.sceneboard (launcher, system UI, lock screen), so applications/standard/hap drops the four app/SceneBoard haps under the same gn arg. All four are rebuilt because bms rejects a bundle dir with mixed apiReleaseType: the prebuilts are 'Beta', a rebuild is 'Release'. The fork follows upstream OpenHarmony-7.0-Release (5289e9d9, newer than be9d5d0a, the source of the prebuilt) and adds the app launch animation, the folder swipe fix, the flashlight tile sync, the duplicate media card fix (device_board_oniro issue 15), an import path fix for Linux, the shell of the watch emulator (only on a wearable) and a product default for auto-rotation (const.oniro.auto_rotate_default). 'profile' and 'cert' are the stock ones. See README.md for 'cmdtools' and 'sdk_patch'.",
+      "_note": "Replaces the STOCK com.ohos.sceneboard (launcher, system UI, lock screen), so applications/standard/hap drops the four app/SceneBoard haps under the same gn arg. All four are rebuilt because bms rejects a bundle dir with mixed apiReleaseType: the prebuilts are 'Beta', a rebuild is 'Release'. The fork follows upstream OpenHarmony-7.0-Release (5289e9d9, newer than be9d5d0a, the source of the prebuilt) and adds the app launch animation, the folder swipe fix, the flashlight tile sync, the duplicate media card fix (device_board_oniro issue 15), an import path fix for Linux, the shell of the watch emulator (only on a wearable) a product default for auto-rotation (const.oniro.auto_rotate_default) and support for running the PC shell (product/pc, not built here) on a tablet. 'profile' and 'cert' are the stock ones. See README.md for 'cmdtools' and 'sdk_patch'.",
       "modules": [
         { "srcPath": "./product/phone", "output": "phone_sceneboard-default-signed.hap", "dest": "SceneBoard.hap", "install_dir": "app/SceneBoard" },
         { "srcPath": "./feature/notification/notificationmanagement", "output": "default_notificationmanagement-default-signed.hap", "dest": "NotificationManagement.hap", "install_dir": "app/SceneBoard" },
