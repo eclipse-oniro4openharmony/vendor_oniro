@@ -108,6 +108,13 @@ ohos_prebuilt_etc("init_ansuz_cfg") {
   part_name = "product_hybris_generic"
 }
 
+# Run by init.ansuz.cfg when the boot is complete
+ohos_prebuilt_etc("rs_affinity_sh") {
+  source = "./init/rs_affinity.sh"
+  install_images = [ vendor_base_dir ]
+  part_name = "product_hybris_generic"
+}
+
 ohos_prebuilt_etc("init_ansuz_usb_cfg") {
   source = "./init/init.ansuz.usb.cfg"
   install_images = [ vendor_base_dir ]
@@ -194,6 +201,7 @@ group("product_etc_conf") {
     ":init_x23_usb_cfg",
     ":fstab_ansuz",
     ":init_ansuz_cfg",
+    ":rs_affinity_sh",
     ":init_ansuz_usb_cfg",
     ":fstab_bluejay",
     ":init_bluejay_cfg",
