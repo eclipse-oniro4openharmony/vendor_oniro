@@ -52,16 +52,22 @@ if (oniro_install_custom_haps) {
       _modules = []
     }
     foreach(mod, _modules) {
-      _name = string_replace(mod.dest, ".hap", "_hap")
-      ohos_prebuilt_etc(_name) {
-        source = "haps/" + mod.dest
-        module_install_dir = mod.install_dir
-
-        # product_hybris_generic / product_emulator_<arch> — the component names in
-        # the products' bundle.json, the same way vendor/oniro/wallpaper does it.
-        part_name = "product_${device_name}"
+      _wanted = true
+      if (defined(mod.only)) {
+        _wanted = (mod.only == "watch") == _is_watch
       }
-      _hap_targets += [ ":" + _name ]
+      if (_wanted) {
+        _name = string_replace(mod.dest, ".hap", "_hap")
+        ohos_prebuilt_etc(_name) {
+          source = "haps/" + mod.dest
+          module_install_dir = mod.install_dir
+
+          # product_hybris_generic / product_emulator_<arch> — the component names in
+          # the products' bundle.json, the same way vendor/oniro/wallpaper does it.
+          part_name = "product_${device_name}"
+        }
+        _hap_targets += [ ":" + _name ]
+      }
     }
   }
 

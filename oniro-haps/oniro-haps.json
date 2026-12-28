@@ -49,6 +49,8 @@
     "service extension.",
     "'watch' (optional, default true): false leaves the app out of the watch",
     "emulator, whose round screen it has no layout for.",
+    "'only' (optional, per module): 'watch' or 'other' keeps a module to the watch",
+    "products or away from them. SceneBoard has a module of its own for a watch.",
     "'removable' (optional, default true): false keeps the user from uninstalling",
     "the app. FlorisBoard needs it because oniro_haps.para makes it the default",
     "keyboard, and the input method service has no fallback if that is missing.",
@@ -141,21 +143,22 @@
     {
       "name": "sceneboard",
       "git": "https://github.com/eclipse-oniro4openharmony/window_scene_board.git",
-      "branch": "OpenHarmony-7.0-Release",
-      "sha": "35ec085430a7e24aca29e49a03ec0da595e5906f",
+      "branch": "oniro-watch",
+      "sha": "f8b6157589261f835d71b0cbb8d7357d60d24211",
       "license": "Apache-2.0",
       "license_evidence": "LICENSE at the pinned sha is Apache-2.0 (fork of eclipse-oniro-mirrors/window_scene_board, itself a mirror of gitcode openharmony/window_scene_board); the fork only adds fixes on top of upstream.",
       "profile": "signature/sceneboard.p7b",
       "cert": "applications/standard/camera/signature/OpenHarmony.cer",
       "cmdtools": "26",
       "sdk_patch": { "script": "hvigor/update-sdk-interface.js", "level": "26.0.0" },
-      "build_cmd": "hvigorw assembleHap --mode module -p module=phone_sceneboard,default_notificationmanagement,themeservice_core,themecomponent -p product=default --no-daemon -p debuggable=false -p build_mode=release -p hvigor-obfuscation=false",
-      "_note": "Replaces the STOCK com.ohos.sceneboard (launcher, system UI, lock screen), so applications/standard/hap drops the four app/SceneBoard haps under the same gn arg. All four are rebuilt because bms rejects a bundle dir with mixed apiReleaseType: the prebuilts are 'Beta', a rebuild is 'Release'. The fork follows upstream OpenHarmony-7.0-Release (5289e9d9, newer than be9d5d0a, the source of the prebuilt) and adds the app launch animation, the folder swipe fix, the flashlight tile sync, the duplicate media card fix (device_board_oniro issue 15), an import path fix for Linux, the shell of the watch emulator (only on a wearable) a product default for auto-rotation (const.oniro.auto_rotate_default) and support for running the PC shell (product/pc, not built here) on a tablet. 'profile' and 'cert' are the stock ones. See README.md for 'cmdtools' and 'sdk_patch'.",
+      "build_cmd": "hvigorw assembleHap --mode module -p module=phone_sceneboard,watch_sceneboard,default_notificationmanagement,themeservice_core,themecomponent -p product=default --no-daemon -p debuggable=false -p build_mode=release -p hvigor-obfuscation=false",
+      "_note": "Replaces the STOCK com.ohos.sceneboard (launcher, system UI, lock screen), so applications/standard/hap drops the four app/SceneBoard haps under the same gn arg. A watch gets only WatchSceneBoard.hap (module watch_sceneboard, product/watch in the fork), other products get the four phone haps; a pin without product/watch cannot build. All four are rebuilt because bms rejects a bundle dir with mixed apiReleaseType: the prebuilts are 'Beta', a rebuild is 'Release'. The fork follows upstream OpenHarmony-7.0-Release (5289e9d9, newer than be9d5d0a, the source of the prebuilt) and adds the app launch animation, the folder swipe fix, the flashlight tile sync, the duplicate media card fix (device_board_oniro issue 15), an import path fix for Linux, an interface for watches as a module of its own (product/watch), a product default for auto-rotation (const.oniro.auto_rotate_default) and support for running the PC shell (product/pc, not built here) on a tablet. 'profile' and 'cert' are the stock ones. See README.md for 'cmdtools' and 'sdk_patch'.",
       "modules": [
-        { "srcPath": "./product/phone", "output": "phone_sceneboard-default-signed.hap", "dest": "SceneBoard.hap", "install_dir": "app/SceneBoard" },
-        { "srcPath": "./feature/notification/notificationmanagement", "output": "default_notificationmanagement-default-signed.hap", "dest": "NotificationManagement.hap", "install_dir": "app/SceneBoard" },
-        { "srcPath": "./feature/themeservice/themeservice_core", "output": "themeservice_core-default-signed.hap", "dest": "ThemeService.hap", "install_dir": "app/SceneBoard" },
-        { "srcPath": "./feature/themecomponent", "output": "themecomponent-default-signed.hap", "dest": "ThemeComponent.hap", "install_dir": "app/SceneBoard" }
+        { "srcPath": "./product/phone", "output": "phone_sceneboard-default-signed.hap", "dest": "SceneBoard.hap", "install_dir": "app/SceneBoard", "only": "other" },
+        { "srcPath": "./product/watch", "output": "watch_sceneboard-default-signed.hap", "dest": "WatchSceneBoard.hap", "install_dir": "app/SceneBoard", "only": "watch" },
+        { "srcPath": "./feature/notification/notificationmanagement", "output": "default_notificationmanagement-default-signed.hap", "dest": "NotificationManagement.hap", "install_dir": "app/SceneBoard", "only": "other" },
+        { "srcPath": "./feature/themeservice/themeservice_core", "output": "themeservice_core-default-signed.hap", "dest": "ThemeService.hap", "install_dir": "app/SceneBoard", "only": "other" },
+        { "srcPath": "./feature/themecomponent", "output": "themecomponent-default-signed.hap", "dest": "ThemeComponent.hap", "install_dir": "app/SceneBoard", "only": "other" }
       ]
     },
     {
