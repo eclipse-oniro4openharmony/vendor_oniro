@@ -46,3 +46,12 @@ ohos_prebuilt_etc("power_wakeup_config_vendor") {
   install_images = [ chipset_base_dir ]
   part_name = "product_${product_name}"
 }
+
+# Without this file a long press of the power key asks com.ohos.systemui for the
+# dialog, a bundle that a SceneBoard product does not have, and nothing opens.
+ohos_prebuilt_etc("poweroff_dialog_config") {
+  source = "poweroff_config.json"
+  relative_install_dir = "systemui"
+  install_images = [ chipset_base_dir ]
+  part_name = "product_${product_name}"
+}

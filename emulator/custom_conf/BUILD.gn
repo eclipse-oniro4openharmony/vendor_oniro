@@ -18,6 +18,7 @@ group("custom_config") {
     "camera:camera_profiles",
     "window:window_config",
     "power_config:power_mode_config_vendor",
+    "power_config:poweroff_dialog_config",
     "power_config:power_suspend_config_vendor",
     "power_config:power_wakeup_config_vendor",
   ]

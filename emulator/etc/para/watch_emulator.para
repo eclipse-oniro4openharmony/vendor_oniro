@@ -9,3 +9,6 @@ const.window.screen_shape=0:1
 # The system HAPs only declare "default" and "tablet": without this, bms
 # rejects them on a wearable, SceneBoard included.
 const.bms.supportAppTypes=default,wearable
+# Dark is the only look that fits a watch: the system dialogs are black on a
+# wearable, and in light mode their text is black too.
+persist.ace.darkmode=dark
