@@ -1,0 +1,36 @@
+{
+  "name": "@ohos/product_hybris_watch",
+  "version": "3.1",
+  "license": "Apache License 2.0",
+  "private": false,
+  "scripts": {},
+  "dirs": [
+    ""
+  ],
+  "component": {
+    "name": "product_hybris_watch",
+    "subsystem": "product_hybris_watch",
+    "syscap": [],
+    "features": [],
+    "deps": {
+      "components": [],
+      "third_party": []
+    },
+    "build": {
+      "sub_component": [
+        "//vendor/oniro/emulator/preinstall-config:preinstall-config",
+        "//vendor/oniro/oniro-haps:oniro_custom_haps",
+        "//vendor/oniro/emulator/resourceschedule:resourceschedule",
+        "//vendor/oniro/hybris_generic/hdf_config/uhdf:hdf_config",
+        "//vendor/oniro/hybris_generic/hals/audio:hdf_audio_config",
+        "//vendor/oniro/hybris_generic/hals/codec:hdf_codec_config",
+        "//vendor/oniro/emulator/custom_conf/window:window_config",
+        "//vendor/oniro/hybris_generic/custom_conf/power_config:power_mode_config_vendor",
+        "//vendor/oniro/hybris_generic/custom_conf/power_config:poweroff_dialog_config",
+        "//vendor/oniro/wallpaper:oniro_wallpaper",
+        "//vendor/oniro/install_prompt:install_prompt",
+        "//vendor/oniro/hybris_watch/etc:product_etc_conf"
+      ]
+    }
+  }
+}

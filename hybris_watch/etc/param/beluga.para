@@ -1,0 +1,8 @@
+# Copyright (c) 2026 Eclipse Oniro for OpenHarmony contributors.
+# SPDX-License-Identifier: Apache-2.0
+
+const.product.name="OPPO Watch"
+const.product.manufacturer=OPPO
+const.product.model="OW19W6"
+const.window.screen_shape=0:0
+const.bms.supportAppTypes=default,wearable

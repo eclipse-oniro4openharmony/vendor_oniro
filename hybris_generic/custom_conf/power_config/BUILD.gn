@@ -17,7 +17,7 @@ ohos_prebuilt_etc("power_mode_config_vendor") {
   source = "power_mode_config.xml"
   relative_install_dir = "power_config"
   install_images = [ chipset_base_dir ]
-  part_name = "product_hybris_generic"
+  part_name = "product_${product_name}"
 }
 
 # Long-press power shows its shutdown dialog from com.ohos.systemui unless
@@ -28,5 +28,5 @@ ohos_prebuilt_etc("poweroff_dialog_config") {
   source = "poweroff_config.json"
   relative_install_dir = "systemui"
   install_images = [ chipset_base_dir ]
-  part_name = "product_hybris_generic"
+  part_name = "product_${product_name}"
 }

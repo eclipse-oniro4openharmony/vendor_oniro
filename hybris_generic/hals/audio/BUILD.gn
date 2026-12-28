@@ -18,8 +18,8 @@ ohos_prebuilt_etc("hdf_alsa_paths_json") {
 
   relative_install_dir = "hdfconfig"
   install_images = [ chipset_base_dir ]
-  subsystem_name = "product_hybris_generic"
-  part_name = "product_hybris_generic"
+  subsystem_name = "product_${product_name}"
+  part_name = "product_${product_name}"
 }
 
 ohos_prebuilt_etc("hdf_alsa_adapter_json") {
@@ -27,8 +27,8 @@ ohos_prebuilt_etc("hdf_alsa_adapter_json") {
 
   relative_install_dir = "hdfconfig"
   install_images = [ chipset_base_dir ]
-  subsystem_name = "product_hybris_generic"
-  part_name = "product_hybris_generic"
+  subsystem_name = "product_${product_name}"
+  part_name = "product_${product_name}"
 }
 
 ohos_prebuilt_etc("hdf_audio_effect_json") {
@@ -36,8 +36,8 @@ ohos_prebuilt_etc("hdf_audio_effect_json") {
 
   relative_install_dir = "hdfconfig"
   install_images = [ chipset_base_dir ]
-  subsystem_name = "product_hybris_generic"
-  part_name = "product_hybris_generic"
+  subsystem_name = "product_${product_name}"
+  part_name = "product_${product_name}"
 }
 
 ohos_prebuilt_etc("hdf_audio_path_json") {
@@ -45,8 +45,8 @@ ohos_prebuilt_etc("hdf_audio_path_json") {
 
   relative_install_dir = "hdfconfig"
   install_images = [ chipset_base_dir ]
-  subsystem_name = "product_hybris_generic"
-  part_name = "product_hybris_generic"
+  subsystem_name = "product_${product_name}"
+  part_name = "product_${product_name}"
 }
 
 ohos_prebuilt_etc("hdf_audio_adapter_json") {
@@ -54,8 +54,8 @@ ohos_prebuilt_etc("hdf_audio_adapter_json") {
 
   relative_install_dir = "hdfconfig"
   install_images = [ chipset_base_dir ]
-  subsystem_name = "product_hybris_generic"
-  part_name = "product_hybris_generic"
+  subsystem_name = "product_${product_name}"
+  part_name = "product_${product_name}"
 }
 
 ohos_prebuilt_etc("audio_policy_config") {
@@ -64,18 +64,18 @@ ohos_prebuilt_etc("audio_policy_config") {
   } else {
     source = "config/arm/audio_policy_config.xml"
   }
-  subsystem_name = "product_hybris_generic"
+  subsystem_name = "product_${product_name}"
   relative_install_dir = "audio"
   install_images = [ chipset_base_dir ]
-  part_name = "product_hybris_generic"
+  part_name = "product_${product_name}"
 }
 
 ohos_prebuilt_etc("audio_policy_config_new") {
   source = "config/audio_policy_config_new.xml"
-  subsystem_name = "product_hybris_generic"
+  subsystem_name = "product_${product_name}"
   relative_install_dir = "audio"
   install_images = [ chipset_base_dir ]
-  part_name = "product_hybris_generic"
+  part_name = "product_${product_name}"
 }
 
 group("hdf_audio_config") {

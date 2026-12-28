@@ -1,0 +1,64 @@
+# Copyright (c) 2022 Huawei Device Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+const.product.brand=default
+const.build.product=default
+
+# HDC (OpenHarmony Device Connector). These are base defaults; on native boot
+# hybris_native.para (loaded from /sys_prod/etc/param/, first-write-wins) flips
+# usb to "enable" for USB hdc — see phase_n7_hdc_usb.md.
+const.security.developermode.state = "true"
+persist.hdc.mode.usb = "disable"
+persist.hdc.mode.tcp = "enable"
+persist.hdc.port = "8712"
+
+# Disable screen timeout — keep display on indefinitely
+const.settings.screen_never_sleep=true
+
+# Default UI language / locale — English (UK) for European formatting
+# (metric units, DD/MM dates, 24h time). Overrides base zh-Hans default
+# from base/global/i18n/frameworks/intl/etc/i18n.para via first-write-wins
+# (sys_prod loads before /system/etc/param).
+const.global.language=en-Latn-GB
+const.global.locale=en-Latn-GB
+const.global.region=GB
+
+# Default time zone for a fresh userdata: CET. time.para in /system defaults
+# to Asia/Shanghai; this sys_prod file loads first and the first write wins.
+# Once the location switch is on, vendor/oniro/location_timezone moves it to
+# the zone of the last fix.
+persist.time.timezone=Europe/Rome
+
+# Network location provider: the Oniro NLP app (vendor/oniro/oniro-haps,
+# "nlp"; BeaconDB). The location service connects to this bundle and ability
+# for network fixes; without the app installed it logs that no NLP is there.
+const.location.nlp_service_name=org.oniroproject.nlp
+const.location.nlp_ability_name=NlpService
+
+# Both phones are dual-SIM. sys_prod params load before /system's
+# telephony.para (first-write-wins for const.*), so this overrides its 1.
+# The Plinius RIL bridge serves slot1/slot2 (MAX_SLOTS in
+# device/soc/oniro/hybris_generic/hardware/ril).
+
+# The camera app records from an encoded camera stream (SURFACE_ES) on
+# 'default' device types, which the hybris camera HAL cannot produce; this
+# makes it hand YUV to the recorder, whose H.264 encoder is the MediaTek
+# hardware one behind device/soc/oniro hardware/hybris_codec.  Read by the Oniro
+# camera fork (RecorderConfigOperation.getVideoSourceType).
+
+# Video decoders (FCodec, and the HEVC/VP8/VP9/AV1 ones) write NV21 instead
+# of NV12 into display surfaces when the player leaves the format to them:
+# NV12 surfaces map to the flexible YCbCr_420_888, which MediaTek's gralloc
+# lays out Cr-first, so the GPU showed every played video with U and V
+# swapped.  NV21 maps to YCrCb_420_SP and displays correctly (as the camera
+# preview does).  Read by the av_codec system_patch.

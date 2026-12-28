@@ -1,0 +1,7 @@
+# Copyright (c) 2026 Eclipse Oniro for OpenHarmony contributors.
+# SPDX-License-Identifier: Apache-2.0
+
+# Oppo Watch 41 mm (beluga). The boot ramdisk mounts the OpenHarmony system and
+# vendor images and the Android partitions; only /data is left for init.
+#<src> <mnt> <type> <mnt_flags> <fs_mgr_flags>
+/dev/block/platform/soc/7824900.sdhci/by-name/misc /misc none none wait,nofail

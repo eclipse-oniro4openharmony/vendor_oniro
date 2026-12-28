@@ -39,7 +39,9 @@ if (oniro_install_custom_haps) {
       "--descriptor",
       rebase_path("//vendor/oniro/oniro-haps/oniro-haps.json", root_build_dir),
     ]
-    if (product_name == "emulator_watch_x86_64") {
+    if (product_name == "emulator_watch_x86_64" ||
+        product_name == "emulator_watch_arm" ||
+        product_name == "hybris_watch") {
       args += [ "--watch" ]
     }
   }

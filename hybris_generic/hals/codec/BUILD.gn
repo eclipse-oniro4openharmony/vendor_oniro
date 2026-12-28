@@ -25,8 +25,8 @@ ohos_prebuilt_etc("codec_adapter_capabilities.hcb") {
   source = hcs_outputs[0]
   relative_install_dir = "hdfconfig"
   install_images = [ chipset_base_dir ]
-  subsystem_name = "product_hybris_generic"
-  part_name = "product_hybris_generic"
+  subsystem_name = "product_${product_name}"
+  part_name = "product_${product_name}"
 }
 
 group("hdf_codec_config") {

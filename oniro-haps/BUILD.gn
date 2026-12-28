@@ -44,7 +44,9 @@ if (oniro_install_custom_haps) {
   # Read inside the branch: gn rejects a file-scope variable that goes out of
   # scope unused, which is what happens on the default (opt-out) path.
   _desc = read_file("oniro-haps.json", "json")
-  _is_watch = product_name == "emulator_watch_x86_64"
+  _is_watch = product_name == "emulator_watch_x86_64" ||
+              product_name == "emulator_watch_arm" ||
+              product_name == "hybris_watch"
   foreach(app, _desc.apps) {
     _modules = []  # gn does not let a non-empty list be replaced
     _modules = app.modules

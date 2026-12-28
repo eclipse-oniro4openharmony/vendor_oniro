@@ -40,7 +40,8 @@ group("product_etc_conf") {
     ":para_for_chip_prod",
     ":para_for_sys_prod",
   ]
-  if (product_name == "emulator_watch_x86_64") {
+  if (product_name == "emulator_watch_x86_64" ||
+        product_name == "emulator_watch_arm") {
     deps += [ ":para_for_watch" ]
   }
 }
