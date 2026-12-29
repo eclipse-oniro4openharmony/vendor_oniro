@@ -55,6 +55,11 @@ persist.time.timezone=Europe/London
 # system_patch; other products leave this unset and use the GPU).
 const.rs.yuv_cpu_composition=true
 
+# The emulator has no HWC overlay offload, and ScreenNode's FB buffer is
+# alpha-less BGRX_8888 (for virtio-gpu scanout), so hole-punched HWC fallback
+# layers render black. Keep RenderService on single-pass GPU composition.
+persist.rosen.hardwarecomposer.enabled=0
+
 # HAPs whose signature cannot be verified (unsigned, untrusted or tampered;
 # bundle_framework system_patch 0003): install them without asking. "allow"
 # needs developer mode (on above); deny|prompt|allow, phones default to prompt
